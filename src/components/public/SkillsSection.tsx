@@ -66,7 +66,7 @@ export function SkillsSection({ index, categories }: SkillsProps) {
                   <div
                     key={skill.id}
                     title={skill.note || undefined}
-                    className="inline-flex items-center gap-2 border border-ink-700 bg-ink-900/80 px-2.5 py-1.5 transition-colors hover:border-ink-600"
+                    className="inline-flex items-center gap-2 border border-ink-700 bg-ink-900/80 px-2.5 py-1.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal/60 hover:bg-ink-900"
                   >
                     <span className={`h-1.5 w-1.5 shrink-0 ${proficiencyDot(skill.proficiency)}`} />
                     <span className="text-[13px] font-medium text-paper/95">{skill.name}</span>

@@ -29,14 +29,15 @@ export function Navbar({ profile, settings, visibleSections, resume }: NavbarPro
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-700 bg-ink-900/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-ink-700/80 bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-frame items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
           className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-paper"
         >
-          <span className="flex h-7 w-7 items-center justify-center border border-ink-600 bg-ink-950 font-mono text-xs text-paper transition-colors group-hover:border-signal">
+          <span className="relative flex h-8 w-8 items-center justify-center border border-ink-700 bg-ink-900 font-mono text-xs text-paper transition-colors group-hover:border-signal group-hover:text-signal">
             HJ
+            <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 bg-signal" />
           </span>
           <span className="hidden sm:inline">{brand}</span>
         </a>
@@ -46,7 +47,7 @@ export function Navbar({ profile, settings, visibleSections, resume }: NavbarPro
             <a
               key={key}
               href={`#${key}`}
-              className="font-mono text-xs uppercase tracking-[0.1em] text-muted transition-colors hover:text-paper"
+              className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition-colors hover:text-signal"
             >
               {labels[key]}
             </a>
@@ -59,7 +60,7 @@ export function Navbar({ profile, settings, visibleSections, resume }: NavbarPro
               type="button"
               onClick={handleCv}
               disabled={cvBusy}
-              className="hidden items-center gap-2 border border-ink-600 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-paper transition-colors hover:border-signal hover:text-signal sm:inline-flex"
+              className="hidden items-center gap-2 border border-ink-700 bg-ink-900/70 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paper transition-all hover:border-signal hover:text-signal sm:inline-flex"
             >
               <Download className="h-3.5 w-3.5" />
               {cvBusy ? 'Opening…' : 'CV'}
@@ -67,7 +68,7 @@ export function Navbar({ profile, settings, visibleSections, resume }: NavbarPro
           )}
           <a
             href="#contact"
-            className="hidden bg-paper px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-950 transition-colors hover:bg-signal hover:text-paper sm:inline-flex"
+            className="hidden border border-signal/80 bg-signal/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal transition-all hover:bg-signal hover:text-ink-950 sm:inline-flex"
           >
             {settings?.hero_cta_contact || 'Contact'}
           </a>
@@ -76,7 +77,7 @@ export function Navbar({ profile, settings, visibleSections, resume }: NavbarPro
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-ink-700 text-paper lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center border border-ink-700 text-paper hover:border-signal lg:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -91,28 +92,25 @@ export function Navbar({ profile, settings, visibleSections, resume }: NavbarPro
                 key={key}
                 href={`#${key}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-3 font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-paper"
+                className="flex items-center justify-between py-3 font-mono text-xs uppercase tracking-[0.14em] text-muted hover:text-signal"
               >
                 <span>{labels[key]}</span>
                 <span className="text-dim">{String(idx + 1).padStart(2, '0')}</span>
               </a>
             ))}
           </nav>
-          <div className="mt-4 flex flex-wrap gap-3 border-t border-ink-800 pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink-800 pt-4">
             {resume && (
               <button
                 type="button"
                 onClick={handleCv}
-                className="inline-flex items-center gap-2 border border-ink-600 px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] text-paper"
+                className="inline-flex items-center gap-2 border border-ink-700 px-3.5 py-2 font-mono text-xs uppercase tracking-[0.1em] text-paper"
               >
                 <Download className="h-3.5 w-3.5" />
                 {settings?.hero_cta_cv || 'Download CV'}
               </button>
             )}
-            <Link
-              to="/admin"
-              className="ml-auto font-mono text-xs text-dim hover:text-muted"
-            >
+            <Link to="/admin" className="ml-auto font-mono text-xs text-dim hover:text-signal">
               Admin
             </Link>
           </div>

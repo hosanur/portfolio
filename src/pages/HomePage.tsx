@@ -6,7 +6,7 @@ import { loadPublicContent, type PublicContent } from '@/lib/content';
 import { isConfigured, errorMessage } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth';
 import { publicUrl } from '@/lib/storage';
-import { SECTION_KEYS, type Profile, type SectionKey, type SiteSettings } from '@/lib/types';
+import { type Profile, type SectionKey, type SiteSettings } from '@/lib/types';
 import { Navbar } from '@/components/public/Navbar';
 import { HeroSection } from '@/components/public/HeroSection';
 import { AboutSection } from '@/components/public/AboutSection';
@@ -17,6 +17,7 @@ import { CertificationsSection } from '@/components/public/CertificationsSection
 import { EducationSection } from '@/components/public/EducationSection';
 import { LearningSection } from '@/components/public/LearningSection';
 import { ContactSection } from '@/components/public/ContactSection';
+import { ResumeSection } from '@/components/public/ResumeSection';
 import { Footer } from '@/components/public/Footer';
 
 const FALLBACK_PROFILE: Profile = {
@@ -177,8 +178,31 @@ export function HomePage() {
     contact: isEnabled('contact'),
   };
 
-  const visibleSections = SECTION_KEYS.filter((k) => sectionHasContent[k]);
-  const indexOf = (k: SectionKey) => visibleSections.indexOf(k) + 1;
+  const sectionOrder: SectionKey[] = [
+    'about',
+    'skills',
+    'experience',
+    'projects',
+    'certifications',
+    'education',
+    'learning',
+    'contact',
+  ];
+  const visibleSections = sectionOrder.filter((k) => sectionHasContent[k]);
+  const hasResumeSection = Boolean(data.resume);
+  const indexOf = (k: SectionKey) => {
+    const pos = visibleSections.indexOf(k) + 1;
+    if (k === 'contact' && hasResumeSection) return pos + 1;
+    return pos;
+  };
+  const resumeIndex = visibleSections.indexOf('contact') >= 0
+    ? visibleSections.indexOf('contact') + 1
+    : visibleSections.length + 1;
+  const exploreTarget = sectionHasContent.projects
+    ? '#projects'
+    : sectionHasContent.skills
+      ? '#skills'
+      : '#about';
 
   const seoTitle = settings.seo_title || `${profile.full_name} — ${profile.professional_title}`;
   const seoDesc = settings.seo_description || profile.short_intro;
@@ -244,14 +268,15 @@ export function HomePage() {
           settings={settings}
           resume={data.resume}
           socials={data.socials}
+          exploreTarget={exploreTarget}
         />
 
         {sectionHasContent.about && <AboutSection index={indexOf('about')} profile={profile} />}
-        {sectionHasContent.experience && (
-          <ExperienceSection index={indexOf('experience')} items={data.experiences} />
-        )}
         {sectionHasContent.skills && (
           <SkillsSection index={indexOf('skills')} categories={data.categories} />
+        )}
+        {sectionHasContent.experience && (
+          <ExperienceSection index={indexOf('experience')} items={data.experiences} />
         )}
         {sectionHasContent.projects && (
           <ProjectsSection index={indexOf('projects')} items={data.projects} preview={preview} />
@@ -265,6 +290,7 @@ export function HomePage() {
         {sectionHasContent.learning && (
           <LearningSection index={indexOf('learning')} items={data.learning} />
         )}
+        {data.resume && <ResumeSection index={resumeIndex} resume={data.resume} />}
         {sectionHasContent.contact && (
           <ContactSection
             index={indexOf('contact')}

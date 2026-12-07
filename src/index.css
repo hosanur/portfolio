@@ -4,8 +4,8 @@
 
 @layer base {
   html {
-    background-color: #0D0E10;
-    color: #ECE9E2;
+    background-color: #090B0F;
+    color: #F2F4F8;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -27,34 +27,78 @@
   body {
     margin: 0;
     font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
-    background-color: #0D0E10;
-    color: #ECE9E2;
+    background-color: #090B0F;
+    color: #F2F4F8;
   }
 
   ::selection {
-    background-color: rgba(61, 123, 255, 0.32);
-    color: #ECE9E2;
+    background-color: rgba(84, 214, 255, 0.25);
+    color: #F2F4F8;
   }
 
   :focus-visible {
-    outline: 2px solid #3D7BFF;
+    outline: 2px solid #54D6FF;
     outline-offset: 2px;
   }
 }
 
-/* Subtle technical grid background used sparingly in hero */
+/* Fine architectural grid */
+.neo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(84, 214, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(84, 214, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
 .tech-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(236, 233, 226, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(236, 233, 226, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(242, 244, 248, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 244, 248, 0.028) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Subtle entrance animation */
+/* Subtle cyan rim lighting & atmospheric depth for portrait */
+.portrait-rim {
+  box-shadow:
+    0 0 0 1px rgba(84, 214, 255, 0.26),
+    -1px 0 28px -8px rgba(84, 214, 255, 0.28),
+    18px -18px 60px -24px rgba(84, 214, 255, 0.22),
+    0 32px 64px -28px rgba(0, 0, 0, 0.85);
+}
+
+/* Fiber-optic light trail animation */
+@keyframes fiberFlow {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.fiber-trail {
+  stroke-dasharray: 42 220;
+  animation: fiberFlow 6.5s linear infinite;
+}
+
+.fiber-trail-slow {
+  stroke-dasharray: 36 240;
+  animation: fiberFlow 9.5s linear 2.2s infinite;
+}
+
+/* Subtle entrance animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -63,20 +107,20 @@
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-fade-up-delay-1 {
-  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 .animate-fade-up-delay-2 {
-  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 @keyframes signalPulse {
   0%, 100% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
   50% {
     opacity: 1;
@@ -87,7 +131,7 @@
   animation: signalPulse 3.2s ease-in-out infinite;
 }
 
-/* Admin surface overrides — separate, functional management UI */
+/* Admin surface overrides — keep functional CMS untouched */
 .admin-surface {
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-color: #090A0C;
