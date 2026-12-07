@@ -96,6 +96,7 @@ export function AdminProfilePage() {
             hero_cta_contact: settings.hero_cta_contact,
             hero_cta_cv: settings.hero_cta_cv,
             show_topology: settings.show_topology,
+            hero_image_path: settings.hero_image_path,
           })
           .eq('id', 1);
         if (sErr) throw sErr;
@@ -289,13 +290,23 @@ export function AdminProfilePage() {
             />
           </Field>
           <div className="sm:col-span-2">
+            <FileUploadField
+              label="Hero Right-Side Image (replaces Network Topology diagram)"
+              folder="hero"
+              accept="image"
+              value={settings?.hero_image_path ?? null}
+              onChange={(path) => settings && setSettings({ ...settings, hero_image_path: path })}
+              hint="Upload any photo, diagram or artwork to replace the default topology illustration. Remove it to restore the default SVG topology."
+            />
+          </div>
+          <div className="sm:col-span-2">
             <label className="inline-flex items-center gap-2 text-xs text-zinc-300">
               <input
                 type="checkbox"
                 checked={settings?.show_topology ?? true}
                 onChange={(e) => settings && setSettings({ ...settings, show_topology: e.target.checked })}
               />
-              <span>Show custom SVG network topology illustration in hero</span>
+              <span>Show default SVG network topology diagram when no custom Hero image is uploaded</span>
             </label>
           </div>
         </div>

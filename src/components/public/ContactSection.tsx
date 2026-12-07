@@ -1,9 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import type { Profile, SiteSettings, SocialLink } from '@/lib/types';
 import { errorMessage, isConfigured, supabase } from '@/lib/supabase';
 import { safeHref } from '@/lib/format';
 import { SectionHeader } from './SectionHeader';
+import { SocialIcon } from './SocialIcon';
 
 interface ContactProps {
   index: number;
@@ -148,16 +149,18 @@ export function ContactSection({ index, profile, settings, socials }: ContactPro
                   {socials.map((s) => {
                     const href = safeHref(s.url);
                     if (!href) return null;
+                    const title = s.label || s.platform;
                     return (
                       <a
                         key={s.id}
                         href={href}
                         target={href.startsWith('http') ? '_blank' : undefined}
                         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="inline-flex items-center gap-1.5 border border-ink-700 bg-ink-950 px-3.5 py-2 font-mono text-xs uppercase tracking-[0.1em] text-muted transition-colors hover:border-signal hover:text-paper"
+                        aria-label={title}
+                        title={title}
+                        className="group inline-flex h-10 w-10 items-center justify-center border border-ink-700 bg-ink-950 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-signal hover:bg-signal/15 hover:text-paper hover:shadow-[0_6px_18px_-6px_rgba(61,123,255,0.45)]"
                       >
-                        <span>{s.label || s.platform}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <SocialIcon platform={s.platform} className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110" />
                       </a>
                     );
                   })}

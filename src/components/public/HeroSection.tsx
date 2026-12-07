@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { ArrowDownRight, Download, MapPin, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight, Download, MapPin } from 'lucide-react';
 import type { Profile, Resume, SiteSettings, SocialLink } from '@/lib/types';
-import { openDocument } from '@/lib/storage';
+import { openDocument, publicUrl } from '@/lib/storage';
 import { safeHref } from '@/lib/format';
 import { NetworkTopologyIllustration } from './NetworkTopology';
+import { SocialIcon } from './SocialIcon';
 
 interface HeroProps {
   profile: Profile | null;
@@ -23,6 +24,8 @@ export function HeroSection({ profile, settings, resume, socials }: HeroProps) {
   const focus = profile?.current_focus || '';
   const location = profile?.location || '';
   const showTopology = settings?.show_topology ?? true;
+  const heroImg = publicUrl(settings?.hero_image_path);
+  const showVisual = showTopology || Boolean(heroImg);
 
   const heroSocials = socials.filter((s) => s.show_in_hero);
 
@@ -44,7 +47,7 @@ export function HeroSection({ profile, settings, resume, socials }: HeroProps) {
       <div className="mx-auto max-w-frame px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Left editorial column */}
-          <div className={showTopology ? 'lg:col-span-7' : 'lg:col-span-10'}>
+          <div className={showVisual ? 'lg:col-span-7' : 'lg:col-span-10'}>
             <div className="animate-fade-up mb-6 inline-flex items-center gap-3 border border-ink-700 bg-ink-950/80 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
               <span className="h-1.5 w-1.5 bg-signal" />
               <span>{eyebrow}</span>
@@ -108,22 +111,27 @@ export function HeroSection({ profile, settings, resume, socials }: HeroProps) {
             </div>
             {cvError && <p className="mt-3 font-mono text-xs text-red-400">{cvError}</p>}
 
-            {/* Social links */}
+            {/* Social logo buttons */}
             {heroSocials.length > 0 && (
-              <div className="animate-fade-up-delay-2 mt-9 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div className="animate-fade-up-delay-2 mt-9 flex flex-wrap items-center gap-3">
                 {heroSocials.map((s) => {
                   const href = safeHref(s.url);
                   if (!href) return null;
+                  const title = s.label || s.platform;
                   return (
                     <a
                       key={s.id}
                       href={href}
                       target={href.startsWith('http') ? '_blank' : undefined}
                       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-muted transition-colors hover:text-paper"
+                      aria-label={title}
+                      title={title}
+                      className="group inline-flex h-10 w-10 items-center justify-center border border-ink-700 bg-ink-950 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-signal hover:bg-signal/15 hover:text-paper hover:shadow-[0_6px_18px_-6px_rgba(61,123,255,0.45)]"
                     >
-                      <span>{s.label || s.platform}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+                      <SocialIcon
+                        platform={s.platform}
+                        className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110"
+                      />
                     </a>
                   );
                 })}
@@ -131,10 +139,20 @@ export function HeroSection({ profile, settings, resume, socials }: HeroProps) {
             )}
           </div>
 
-          {/* Right custom technical illustration */}
-          {showTopology && (
+          {/* Right visual: custom uploaded image OR SVG network topology */}
+          {showVisual && (
             <div className="animate-fade-up-delay-2 lg:col-span-5">
-              <NetworkTopologyIllustration />
+              {heroImg ? (
+                <figure className="overflow-hidden border border-ink-700 bg-ink-950 p-3">
+                  <img
+                    src={heroImg}
+                    alt={name}
+                    className="h-auto w-full object-cover"
+                  />
+                </figure>
+              ) : (
+                <NetworkTopologyIllustration />
+              )}
             </div>
           )}
         </div>

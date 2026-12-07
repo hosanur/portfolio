@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import { DEFAULT_NAV_LABELS, type Profile, type SectionKey, type SiteSettings, type SocialLink } from '@/lib/types';
 import { safeHref } from '@/lib/format';
+import { SocialIcon } from './SocialIcon';
 
 interface FooterProps {
   profile: Profile | null;
@@ -50,32 +50,31 @@ export function Footer({ profile, settings, visibleSections, socials }: FooterPr
             <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-dim">
               Connect
             </div>
-            <ul className="mt-3 space-y-2 text-sm">
+            <div className="mt-3 flex flex-wrap gap-2.5">
               {footerSocials.map((s) => {
                 const href = safeHref(s.url);
                 if (!href) return null;
+                const title = s.label || s.platform;
                 return (
-                  <li key={s.id}>
-                    <a
-                      href={href}
-                      target={href.startsWith('http') ? '_blank' : undefined}
-                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-1 text-muted hover:text-paper"
-                    >
-                      <span>{s.label || s.platform}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-dim" />
-                    </a>
-                  </li>
+                  <a
+                    key={s.id}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    aria-label={title}
+                    title={title}
+                    className="group inline-flex h-9 w-9 items-center justify-center border border-ink-700 bg-ink-900 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-signal hover:bg-signal/15 hover:text-paper"
+                  >
+                    <SocialIcon platform={s.platform} className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
+                  </a>
                 );
               })}
               {footerSocials.length === 0 && profile?.email && (
-                <li>
-                  <a href={`mailto:${profile.email}`} className="text-muted hover:text-paper">
-                    {profile.email}
-                  </a>
-                </li>
+                <a href={`mailto:${profile.email}`} className="text-sm text-muted hover:text-paper">
+                  {profile.email}
+                </a>
               )}
-            </ul>
+            </div>
           </div>
         </div>
 

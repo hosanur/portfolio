@@ -54,6 +54,7 @@ const FALLBACK_SETTINGS: SiteSettings = {
   hero_cta_contact: 'Contact Me',
   hero_cta_cv: 'Download CV',
   show_topology: true,
+  hero_image_path: null,
   nav_labels: {},
   section_visibility: { about: true, contact: true },
   contact_heading: "Let's talk networks.",

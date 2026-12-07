@@ -83,6 +83,7 @@ export interface SiteSettings {
   hero_cta_contact: string;
   hero_cta_cv: string;
   show_topology: boolean;
+  hero_image_path: string | null;
   nav_labels: Partial<Record<SectionKey, string>>;
   section_visibility: Partial<Record<SectionKey, boolean>>;
   contact_heading: string;
