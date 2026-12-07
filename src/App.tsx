@@ -10,6 +10,7 @@ import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
 import { AdminProfilePage } from '@/pages/admin/AdminProfilePage';
 import { AdminExperiencePage } from '@/pages/admin/AdminExperiencePage';
 import { AdminProjectsPage } from '@/pages/admin/AdminProjectsPage';
+import { AdminGalleryPage } from '@/pages/admin/AdminGalleryPage';
 import { AdminCertificatesPage } from '@/pages/admin/AdminCertificatesPage';
 import { AdminEducationPage } from '@/pages/admin/AdminEducationPage';
 import { AdminSkillsPage } from '@/pages/admin/AdminSkillsPage';
@@ -40,6 +41,7 @@ export function App() {
               <Route path="profile" element={<AdminProfilePage />} />
               <Route path="experience" element={<AdminExperiencePage />} />
               <Route path="projects" element={<AdminProjectsPage />} />
+              <Route path="gallery" element={<AdminGalleryPage />} />
               <Route path="certificates" element={<AdminCertificatesPage />} />
               <Route path="education" element={<AdminEducationPage />} />
               <Route path="skills" element={<AdminSkillsPage />} />

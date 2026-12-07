@@ -46,6 +46,7 @@ export type SectionKey =
   | 'experience'
   | 'skills'
   | 'projects'
+  | 'gallery'
   | 'certifications'
   | 'education'
   | 'learning'
@@ -56,6 +57,7 @@ export const SECTION_KEYS: SectionKey[] = [
   'experience',
   'skills',
   'projects',
+  'gallery',
   'certifications',
   'education',
   'learning',
@@ -67,6 +69,7 @@ export const DEFAULT_NAV_LABELS: Record<SectionKey, string> = {
   experience: 'Experience',
   skills: 'Expertise',
   projects: 'Projects',
+  gallery: 'Gallery',
   certifications: 'Certifications',
   education: 'Education',
   learning: 'Learning',
@@ -141,6 +144,14 @@ export interface ProjectImage {
   path: string;
   caption: string;
   sort_order: number;
+}
+
+export interface GalleryItem extends Publishable {
+  title: string;
+  caption: string;
+  category: string;
+  image_path: string;
+  taken_on: string | null;
 }
 
 export interface Project extends Publishable {

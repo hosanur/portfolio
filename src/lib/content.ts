@@ -3,6 +3,7 @@ import type {
   Certificate,
   Education,
   Experience,
+  GalleryItem,
   LearningItem,
   Profile,
   Project,
@@ -19,6 +20,7 @@ export interface PublicContent {
   experiences: Experience[];
   categories: (SkillCategory & { skills: Skill[] })[];
   projects: Project[];
+  gallery: GalleryItem[];
   certificates: Certificate[];
   education: Education[];
   learning: LearningItem[];
@@ -37,7 +39,7 @@ export interface PublicContent {
 export async function loadPublicContent(preview: boolean): Promise<PublicContent> {
   const visible = preview ? ['draft', 'published', 'unpublished'] : ['published'];
 
-  const [profile, settings, experiences, categories, skills, projects, certificates, education, learning, resume, socials] =
+  const [profile, settings, experiences, categories, skills, projects, gallery, certificates, education, learning, resume, socials] =
     await Promise.all([
       supabase.from('profile').select('*').eq('id', 1).maybeSingle(),
       supabase.from('site_settings').select('*').eq('id', 1).maybeSingle(),
@@ -45,6 +47,7 @@ export async function loadPublicContent(preview: boolean): Promise<PublicContent
       supabase.from('skill_categories').select('*').in('status', visible).order('sort_order'),
       supabase.from('skills').select('*').in('status', visible).order('sort_order'),
       supabase.from('projects').select('*, project_images(*)').in('status', visible).order('sort_order'),
+      supabase.from('gallery_items').select('*').in('status', visible).order('sort_order').order('created_at', { ascending: false }),
       supabase.from('certificates').select('*').in('status', visible).order('sort_order'),
       supabase.from('education').select('*').in('status', visible).order('sort_order'),
       supabase.from('learning_items').select('*').in('status', visible).order('sort_order'),
@@ -79,6 +82,7 @@ export async function loadPublicContent(preview: boolean): Promise<PublicContent
     experiences: (experiences.data ?? []) as Experience[],
     categories: cats,
     projects: projectRows,
+    gallery: (gallery.data ?? []) as GalleryItem[],
     certificates: (certificates.data ?? []) as Certificate[],
     education: (education.data ?? []) as Education[],
     learning: (learning.data ?? []) as LearningItem[],

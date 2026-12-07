@@ -13,6 +13,7 @@ import { AboutSection } from '@/components/public/AboutSection';
 import { ExperienceSection } from '@/components/public/ExperienceSection';
 import { SkillsSection } from '@/components/public/SkillsSection';
 import { ProjectsSection } from '@/components/public/ProjectsSection';
+import { GallerySection } from '@/components/public/GallerySection';
 import { CertificationsSection } from '@/components/public/CertificationsSection';
 import { EducationSection } from '@/components/public/EducationSection';
 import { LearningSection } from '@/components/public/LearningSection';
@@ -89,6 +90,7 @@ export function HomePage() {
         experiences: [],
         categories: [],
         projects: [],
+        gallery: [],
         certificates: [],
         education: [],
         learning: [],
@@ -173,6 +175,7 @@ export function HomePage() {
     experience: isEnabled('experience') && data.experiences.length > 0,
     skills: isEnabled('skills') && data.categories.length > 0,
     projects: isEnabled('projects') && data.projects.length > 0,
+    gallery: isEnabled('gallery') && data.gallery.length > 0,
     certifications: isEnabled('certifications') && data.certificates.length > 0,
     education: isEnabled('education') && data.education.length > 0,
     learning: isEnabled('learning') && data.learning.length > 0,
@@ -184,6 +187,7 @@ export function HomePage() {
     'skills',
     'experience',
     'projects',
+    'gallery',
     'certifications',
     'education',
     'learning',
@@ -283,6 +287,9 @@ export function HomePage() {
         )}
         {sectionHasContent.projects && (
           <ProjectsSection index={indexOf('projects')} items={data.projects} preview={preview} />
+        )}
+        {sectionHasContent.gallery && (
+          <GallerySection index={indexOf('gallery')} items={data.gallery} />
         )}
         {sectionHasContent.certifications && (
           <CertificationsSection index={indexOf('certifications')} items={data.certificates} />
