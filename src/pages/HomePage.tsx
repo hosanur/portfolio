@@ -56,6 +56,7 @@ const FALLBACK_SETTINGS: SiteSettings = {
   hero_cta_cv: 'Download CV',
   show_topology: true,
   hero_image_path: null,
+  about_image_path: null,
   nav_labels: {},
   section_visibility: { about: true, contact: true },
   contact_heading: "Let's talk networks.",
@@ -271,7 +272,9 @@ export function HomePage() {
           exploreTarget={exploreTarget}
         />
 
-        {sectionHasContent.about && <AboutSection index={indexOf('about')} profile={profile} />}
+        {sectionHasContent.about && (
+          <AboutSection index={indexOf('about')} profile={profile} settings={settings} />
+        )}
         {sectionHasContent.skills && (
           <SkillsSection index={indexOf('skills')} categories={data.categories} />
         )}

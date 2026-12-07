@@ -67,6 +67,7 @@ create table if not exists public.site_settings (
   hero_cta_cv           text not null default 'Download CV',
   show_topology         boolean not null default true,
   hero_image_path       text,
+  about_image_path      text,
   nav_labels            jsonb not null default '{}'::jsonb,
   section_visibility    jsonb not null default '{}'::jsonb,
   contact_heading       text not null default '',

@@ -97,6 +97,7 @@ export function AdminProfilePage() {
             hero_cta_cv: settings.hero_cta_cv,
             show_topology: settings.show_topology,
             hero_image_path: settings.hero_image_path,
+            about_image_path: settings.about_image_path,
           })
           .eq('id', 1);
         if (sErr) throw sErr;
@@ -380,6 +381,24 @@ export function AdminProfilePage() {
               className={inputCls}
             />
           </Field>
+          <div className="border-t border-zinc-800 pt-5 space-y-4">
+            <FileUploadField
+              label="About Section Visual / Topology Image"
+              folder="about"
+              accept="image"
+              value={settings?.about_image_path ?? null}
+              onChange={(path) => settings && setSettings({ ...settings, about_image_path: path })}
+              hint="Upload your own image or network diagram to replace the default Topology graphic in the About section. Remove it to restore the default."
+            />
+            <label className="inline-flex items-center gap-2 text-xs text-zinc-300">
+              <input
+                type="checkbox"
+                checked={settings?.show_topology ?? true}
+                onChange={(e) => settings && setSettings({ ...settings, show_topology: e.target.checked })}
+              />
+              <span>Show default SVG Topology diagram when no custom About image is uploaded</span>
+            </label>
+          </div>
         </div>
       )}
     </form>
